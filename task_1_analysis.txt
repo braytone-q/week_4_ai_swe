@@ -1,0 +1,19 @@
+Task 1 Analysis: AI vs. Manual Sorting
+
+This analysis compares two approaches to sorting a list of dictionaries in Python: an AI-suggested version and a naive manual version.
+
+The AI-suggested code (ai_sort.py) uses Python's built-in sorted() function. It provides a lambda x: x[key] function to the key parameter. This tells sorted() to look at the value of that specific key for its comparisons.
+
+The manual implementation (manual_sort.py) uses a classic bubble sort algorithm. This involves nested loops to repeatedly compare adjacent items and swap them if they are in the wrong order, manually checking the dictionary values for the given key.
+
+Efficiency Analysis:
+
+The AI-suggested version is vastly more efficient.
+
+Algorithm Complexity: Python's sorted() function uses an algorithm called Timsort, which is a highly optimized hybrid sort. It has an average and worst-case time complexity of $O(n \log n)$.
+
+Manual Complexity: The bubble sort algorithm used in the manual version has an average and worst-case time complexity of $O(n^2)$.
+
+As the size of the list ($n$) increases, an $O(n^2)$ algorithm's runtime grows quadratically, while an $O(n \log n)$ algorithm scales far more gracefully. For 10,000 items, the $O(n^2)$ approach would be millions of times slower.
+
+Furthermore, the sorted() function is implemented in C, making it significantly faster at a low level than interpreted Python loops. The AI's solution is superior not just because it's more concise and idiomatic, but because it leverages the standard library's highly optimized, C-based sorting algorithm, which is the correct, performant
